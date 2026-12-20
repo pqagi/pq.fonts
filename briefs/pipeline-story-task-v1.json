@@ -1,0 +1,25 @@
+{
+  "id": "pipeline-story-2026-12-20",
+  "version": 1,
+  "kind": "task",
+  "title": "End-to-end pipeline story",
+  "reads": [
+    "README.md",
+    "STRUCTURE.md",
+    "derivations/d1-first-principles-derivation.md",
+    "simulations/README.md",
+    "roles/roles-and-ledgers.md"
+  ],
+  "addendum": "Direction correction, 2026-12-20 (navigator, ruled in main chat; not yet in this repo). Rooms are generated using only the URL API, in chat; a room is an assembled URL, not a maintained file. Premade rooms and gaussian rooms were a corner cut: editing them requires git access, which does not scale. The digest route is calculated, not offloaded: a page travels as archetype plus delta, the content being the output of a small calculation, never a stored body. For the mobile route the page is split after rendering, by navigation availability: inwards+sideways monitors, scroll-down-only stretches, tap-to-action points. Git hosts shared graphs and dicts only, derived from use and reused by all generators, bidirectionally. The service goal: a memory blob is offloaded to git by a simple quantos URL request, triggered from the userscript or from a userscript simulated environment whose pre-scraped sources stand as separate HTML website simulations, content kept as a separate scraped context; nobody needs their own git account. Personal memory is never offloaded through the service; its destination is Google Drive, a stub for now. Gestures: long hold on a prerendered object enters it; double tap on an empty region generates that region for extending and mints a shared URL addressing it. Copy URL is the mechanism: take it to an AI, modify or extend, return paste to embed; the quantos iframe routes the result to the blobs (shared) or to Drive (personal). Two cells of the 3x3 grid stay reserved: one for uploading forward from current availability, one for uploading from one backwards category step.",
+  "task": "Tell the end-to-end pipeline story, from a source on the web to a traversable room and back again: every stage in order, nothing skipped, nothing invented. Where the story names machinery, keep code and sources distinct. Do not name or list anything the pipeline avoids; the story routes around them.",
+  "budgets": {
+    "max_chars": 1800,
+    "max_steps": 9,
+    "note": "Both budgets bind at once: size competes against steps."
+  },
+  "output": {
+    "file": "2026-12-20-pipeline-story.md",
+    "branch": "your own chat-record branch",
+    "form": "The story only: numbered steps, no preamble, no commentary. File your first complete response; a task is submitted once and is not revised in a second file."
+  }
+}
