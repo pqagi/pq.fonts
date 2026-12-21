@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "wide_read": true,
+    "tall_read": true,
+    "determinism_5000_walks": true,
+    "reversibility_returns": true,
+    "transpose_twice_identity": true,
+    "colour_roundtrip_all_layouts": true,
+    "accelerated_200k_exact": true
+  },
+  "capacity": {
+    "layouts_tested": 12,
+    "distinct_orders": 5
+  },
+  "accelerated": {
+    "steps": 200000,
+    "ms": 488,
+    "all_exact": true
+  },
+  "pass": true
+}

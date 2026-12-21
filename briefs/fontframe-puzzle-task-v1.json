@@ -1,0 +1,115 @@
+{
+  "constraints": [
+    "Example first: the example is the logic. Any deliverable that contradicts the example fails.",
+    "No probabilistic image-to-text anywhere in the computer read.",
+    "Sketches side and logic side are separate seats; never both from one agent.",
+    "Budgets: 9 steps per agent; story at most 1,200 chars.",
+    "Deliverables are files in the agent's own chat branch of pq.fonts, per BRIEF-FORMAT."
+  ],
+  "deliverables": {
+    "pq.bot": "Frames side: render the mosaic frames for the example's two sizes, plus one proposed richer placement rule rendered as frames at two sizes (sketches only, no logic claims).",
+    "pq.manus": "Funnels after the pair: reduces both outputs against the example and reports what survives, what contradicts, and what the reduction dropped.",
+    "pq.muse": "Logic side: the reorder rule and colour read stated exactly, an accelerated simulation of the proposed richer placement rule reporting determinism, reversibility, distinct-order capacity, and colour round-trip exactness; plus the short story of this flow (trace, no verdict)."
+  },
+  "derivation_order": [
+    "story/example",
+    "frames vs logic",
+    "funnel reduction",
+    "judgement in the main chat by rendering the frames"
+  ],
+  "owner_context": "Navigator: CanDo. Judgement sits in the main chat. The experiment tests whether transcription between frames can be computed by container geometry plus deterministic colour processing, with the audio side channel as the graphics trigger.",
+  "parcel": "fontframe-puzzle-experiment-v1",
+  "research_findings": [
+    "The example and its simulation are filed with this brief in briefs/fontframe-example-v1/ (example.json, sim.mjs, results.json), embedded in spec.example, and pass all checks.",
+    "Voice models are after the fact for the side-channel event; the event's value is timing and amplitude, usable by graphics immediately."
+  ],
+  "spec": {
+    "computer_read": "Deterministic multicolour processing only: each glyph carries one fixed colour; the read is an exact colour-to-glyph lookup over the frame. No probabilistic model at any step; an unknown colour is an error, never a guess.",
+    "human_read": "At the chosen size the order collapses into readable context (example: TRANSCRIPT12).",
+    "measured_so_far": {
+      "capacity_finding": "12 layouts yield only 5 distinct orders for 12 tiles: in the minimal mechanism only the transpose changes the read. Growing the order alphabet requires a richer placement rule. This finding is the round's first question, not a failure.",
+      "colour_roundtrip": "exact on all layouts; 200,000 accelerated steps in 414 ms, all exact",
+      "determinism": "exact over 5,000 random resize walks",
+      "reversibility": "exact; transpose twice = identity"
+    },
+    "triads": [
+      "voice + touch -> side-channel compute for graphics: a touch switches which frame the speaker plays from; the momentary volume doubling is the event, not an error.",
+      "graphics + touch -> compute for voice: the reciprocal direction.",
+      "transcription between frames: a glyph mosaic in a container; container aspect selects layout (placed vs transposed); reading is row-major; the reorder is the transcription."
+    ],
+    "example": {
+      "computer_read": "For each tile in row-major order, take its colour, look the glyph up in glyph_colours, concatenate. No model, no probability: an unknown colour is an error, never a guess.",
+      "glyph_colours": {
+        "1": "#BFEF45",
+        "2": "#469990",
+        "A": "#FFE119",
+        "C": "#911EB4",
+        "I": "#42D4F4",
+        "N": "#4363D8",
+        "P": "#F032E6",
+        "R": "#3CB44B",
+        "S": "#F58231",
+        "T": "#E6194B"
+      },
+      "human_read": "The wide order collapses into readable context: TRANSCRIPT 12. The tall order is not required to read as words; it is required to be exactly recoverable.",
+      "id": "fontframe-example-v1",
+      "mechanism": "A fixed mosaic of glyph tiles sits in a container. The container's aspect selects the layout: wide = the mosaic as placed, tall = the mosaic transposed. Reading is always row-major. The reorder is the transcription between frames. A human collapses the wide order into readable text. A computer reads neither words nor probabilities: every glyph carries one fixed colour, and the computer read is an exact colour-to-glyph lookup (deterministic multicolour processing, GPU-shaped).",
+      "mosaic_grid_rows": [
+        [
+          "T",
+          "R",
+          "A",
+          "N"
+        ],
+        [
+          "S",
+          "C",
+          "R",
+          "I"
+        ],
+        [
+          "P",
+          "T",
+          "1",
+          "2"
+        ]
+      ],
+      "purpose": "The correct example, generated first. The pipeline brief is built from this example, not from a summary of it.",
+      "sizes": [
+        {
+          "aspect": "4:3",
+          "expected_read": "TRANSCRIPT12",
+          "layout": "as placed",
+          "name": "wide"
+        },
+        {
+          "aspect": "3:4",
+          "expected_read": "TSPRCTAR1NI2",
+          "layout": "transposed",
+          "name": "tall"
+        }
+      ],
+      "tiles_source_sequence": [
+        "T",
+        "R",
+        "A",
+        "N",
+        "S",
+        "C",
+        "R",
+        "I",
+        "P",
+        "T",
+        "1",
+        "2"
+      ]
+    },
+    "example_files": {
+      "example": "briefs/fontframe-example-v1/example.json",
+      "simulation": "briefs/fontframe-example-v1/sim.mjs",
+      "results": "briefs/fontframe-example-v1/results.json",
+      "note": "The example is embedded above and also filed beside this brief, so the parcel is executable from the repository alone."
+    }
+  },
+  "task": "Run the FontFramePuzzle experiment as one funnel round. The binding reference is the worked example (example.json): one mosaic of 12 glyph tiles, two container sizes, two orders, one fixed colour per glyph. Build everything from the example; do not work from a summary of it."
+}
